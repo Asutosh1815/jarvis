@@ -1,0 +1,103 @@
+import speech_recognition as sr
+import pyttsx3
+import datetime
+import webbrowser
+import os
+
+
+engine = pyttsx3.init()
+engine.setProperty('rate', 170)
+
+def speak(text):
+    print("Jarvis:", text)
+    engine.say(text)
+    engine.runAndWait()
+
+def listen():
+    r = sr.Recognizer()
+    with sr.Microphone() as source:
+        print("Listening...")
+        r.adjust_for_ambient_noise(source)
+        audio = r.listen(source)
+
+    try:
+        command = r.recognize_google(audio)
+        print("You:", command)
+        return command.lower()
+    except:
+        return ""
+
+speak("Hello Asutosh, I am Jarvis")
+
+while True:
+    command = listen()
+
+    # TIME
+    if "time" in command:
+        current_time = datetime.datetime.now().strftime("%H:%M")
+        speak("The time is " + current_time)
+
+    # WEB
+    elif "open youtube" in command:
+        speak("Opening YouTube")
+        webbrowser.open("https://youtube.com")
+
+    elif "open google" in command:
+        speak("Opening Google")
+        webbrowser.open("https://google.com")
+
+    # OPEN APPS
+    elif "open notepad" in command:
+        speak("Opening Notepad")
+        os.startfile("notepad.exe")
+
+    elif "open calculator" in command:
+        speak("Opening Calculator")
+        os.startfile("calc.exe")
+
+    elif "open chrome" in command:
+        speak("Opening Chrome")
+        os.startfile("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe")
+
+    elif "open vs code" in command:
+        speak("Opening VS Code")
+        os.startfile("C:\\Users\\Asutosh\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe")
+
+    # CLOSE APPS
+    elif "close notepad" in command:
+        speak("Closing Notepad")
+        os.system("taskkill /f /im notepad.exe")
+
+    elif "close calculator" in command:
+        speak("Closing Calculator")
+        os.system("taskkill /f /im CalculatorApp.exe")
+
+    elif "close chrome" in command:
+        speak("Closing Chrome")
+        os.system("taskkill /f /im chrome.exe")
+
+    elif "close vs code" in command:
+        speak("Closing VS Code")
+        os.system("taskkill /f /im Code.exe")
+    
+    # POWER CONTROL
+    elif "shutdown" in command:
+    	speak("Shutting down in 10 seconds. Say cancel to stop.")
+    	os.system("shutdown /s /t 10")
+
+    elif "restart" in command:
+    	speak("Restarting in 10 seconds. Say cancel to stop.")
+    	os.system("shutdown /r /t 10")
+
+    elif "sleep" in command:
+    	speak("Going to sleep")
+    	os.system("rundll32.exe powrprof.dll,SetSuspendState 0,1,0")
+
+    elif "cancel shutdown" in command:
+    	speak("Shutdown cancelled")
+    	os.system("shutdown /a")
+
+    # EXIT
+    elif "stop" in command or "exit" in command:
+        speak("Goodbye")
+        break
